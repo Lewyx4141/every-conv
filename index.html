@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>every-conv</title>
+<meta name="description" content="Convert almost any file in your browser: images, audio, video, 3D models, documents, tables, archives, Minecraft and Prisma 3D / 3ma files.">
+<meta name="theme-color" content="#0e1513">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<header class="top">
+  <button id="back" class="back" hidden aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <a class="logo" href="#/"><span class="mark"></span>every-conv</a>
+  <label class="lang"><span class="sr" id="langlabel">Language</span>
+    <select id="lang" aria-labelledby="langlabel"></select></label>
+</header>
+
+<main id="home" class="page">
+  <h1 id="tag"></h1>
+  <p class="priv" id="priv"></p>
+  <h2 class="sub" id="homehint"></h2>
+  <div class="grid" id="grid"></div>
+</main>
+
+<main id="conv" class="page" hidden>
+  <h1 id="convtitle"></h1>
+  <div class="zipmode" id="zipmode" role="group">
+    <button data-m="open" class="on" id="zopen"></button><button data-m="keep" id="zkeep"></button>
+  </div>
+  <div class="drop" id="drop" tabindex="0" role="button">
+    <svg viewBox="0 0 64 64" width="64" height="64"><path d="M16 6h22l12 12v36a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M38 6v12h12" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M32 46V30m-7 7l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <strong id="droptxt"></strong><span id="drop2"></span>
+    <div class="chips" id="acc"></div>
+    <input id="file" type="file" multiple hidden>
+  </div>
+  <div id="work" hidden>
+    <button id="allbtn" class="select big"><span><small id="allcap"></small><b id="allval">—</b></span><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <p class="note" id="nocommon" hidden></p>
+    <div class="listhead"><h3 id="fileshead"></h3><button id="clear" class="link"></button></div>
+    <ul id="list" class="list"></ul>
+    <button id="more" class="ghost"></button>
+  </div>
+</main>
+
+<footer class="bar" id="bar" hidden>
+  <button id="dl" class="primary" disabled><span id="dltxt"></span></button>
+</footer>
+
+<dialog id="sheet"><div class="sheetbody" id="sheetbody"></div><button id="sheetclose" class="ghost" type="button">×</button></dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
